@@ -71,7 +71,7 @@ const infoCopy: Record<string, string[]> = {
         <div class="header-actions">
           <button class="icon-button" aria-label="Buscar produtos" @click="searchOpen = true"><Search :size="21" /></button>
           <RouterLink to="/favoritos" class="icon-button favorites-nav" aria-label="Ver favoritos"><Heart :size="21" /></RouterLink>
-          <span class="action-separator"></span>
+          <RouterLink to="/login" class="icon-button" aria-label="Minha conta">Conta</RouterLink><span class="action-separator"></span>
           <button class="bag-button" aria-label="Abrir sacola" @click="cartOpen = true"><ShoppingBag :size="20" /><span class="bag-label">Sacola</span><span class="bag-count">{{ cartCount }}</span></button>
           <button class="icon-button mobile-menu-toggle" aria-label="Abrir menu" @click="menuOpen = true"><Menu :size="23" /></button>
         </div>
@@ -114,7 +114,7 @@ const infoCopy: Record<string, string[]> = {
     <div v-else class="empty-state empty-bag"><ShoppingBag :size="42" :stroke-width="1.2" /><span class="eyebrow">Um espaço para o que é seu.</span><h3>Sua próxima boa<br />escolha começa aqui.</h3><p>Encontre algo pra acompanhar sua rotina.</p><RouterLink to="/produtos" class="button button-primary" @click="cartOpen = false">Explorar a coleção <ArrowRight :size="18" /></RouterLink></div>
   </OverlayPanel>
 
-  <OverlayPanel v-if="menuOpen" title="Explore a Aegon" side @close="menuOpen = false"><nav class="mobile-nav" aria-label="Navegação mobile" @click="menuOpen = false"><RouterLink to="/">Início <ArrowUpRight /></RouterLink><RouterLink to="/produtos">Toda a coleção <ArrowUpRight /></RouterLink><RouterLink to="/produtos?categoria=Camisas">Vestuário <ArrowUpRight /></RouterLink><RouterLink to="/produtos?categoria=Combos">Kits & combos <ArrowUpRight /></RouterLink><RouterLink to="/favoritos">Favoritos <Heart /></RouterLink></nav><img class="menu-symbol" src="/brand/assets/Logos/on-tipografico-azul.svg" alt="on" /></OverlayPanel>
+  <OverlayPanel v-if="menuOpen" title="Explore a Aegon" side @close="menuOpen = false"><nav class="mobile-nav" aria-label="Navegação mobile" @click="menuOpen = false"><RouterLink to="/">Início <ArrowUpRight /></RouterLink><RouterLink to="/produtos">Toda a coleção <ArrowUpRight /></RouterLink><RouterLink to="/produtos?categoria=Camisas">Vestuário <ArrowUpRight /></RouterLink><RouterLink to="/produtos?categoria=Combos">Kits & combos <ArrowUpRight /></RouterLink><RouterLink to="/favoritos">Favoritos <Heart /></RouterLink><RouterLink to="/login">Minha conta <ArrowUpRight /></RouterLink></nav><img class="menu-symbol" src="/brand/assets/Logos/on-tipografico-azul.svg" alt="on" /></OverlayPanel>
   <OverlayPanel v-if="info" :title="info" @close="info = ''"><div class="info-copy"><p v-for="paragraph in infoCopy[info]" :key="paragraph">{{ paragraph }}</p><a v-if="info === 'Fale com a Aegon'" class="button button-primary" href="mailto:aegoncorps@gmail.com">Enviar e-mail <ArrowUpRight :size="18" /></a></div></OverlayPanel></template>
 </template>
 
@@ -142,3 +142,4 @@ const infoCopy: Record<string, string[]> = {
   .mobile-cart-count{position:absolute;top:0;right:0;display:grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:10px;background:var(--system-wake);color:#fff;font-size:10px;font-weight:800}
 }
 </style>
+

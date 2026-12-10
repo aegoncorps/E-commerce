@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRouter } from 'vue-router'
+import { currentUser, signOut } from '../auth'
+const router = useRouter()
+async function logout() { try { await signOut(); await router.push('/login') } catch { alert('Não foi possível sair. Tente novamente.') } }
 import { LayoutDashboard, Package, Image, MousePointer2, GitBranch, ShoppingBag, Plus, Pencil, Trash2, X, Upload, Download, Printer, CheckCircle2, ArrowUpRight, Eye, ExternalLink, MapPinned, ChevronRight, ChevronDown, CircleAlert, Ticket, Search, Tags, Copy, Check, Layers, ArrowLeft, Megaphone, BarChart3 } from 'lucide-vue-next'
 import { products, type Product, type ProductVariant, money } from '../data/products'
 import { analyticsEvents, orders, storefront, metricSummary, storageIssue, createProduct, deleteProduct, downloadOrdersCsv, resetDemoData, updateOrderStatus, updateProduct, coupons, createCoupon, deleteCoupon, collections, saveCollection, deleteCollection, type Collection, type Coupon, type Order } from '../admin-store'
@@ -139,7 +142,7 @@ function copyCoupon(code: string) { navigator.clipboard?.writeText(code) }
           <div v-show="expandedGroups[group.key]" :id="'admin-menu-' + group.key" class="nav-children"><button v-for="child in group.children" :key="child.tab" :class="{ selected: tab === child.tab }" :aria-current="tab === child.tab ? 'page' : undefined" @click="selectTab(child.tab)">{{ child.label }}</button></div>
         </div>
       </nav>
-      <div class="admin-sidebar-bottom"><RouterLink to="/" target="_blank"><ExternalLink :size="16" />Ver loja</RouterLink><span>Modo local · v0.1</span></div>
+      <div class="admin-sidebar-bottom"><RouterLink to="/" target="_blank"><ExternalLink :size="16" />Ver loja</RouterLink><span>{{ currentUser?.name }} · Administrador</span><button type="button" @click="logout">Sair</button><span>Modo local · v0.1</span></div>
     </aside>
     <main class="admin-main">
       <header class="admin-topbar"><div><span class="eyebrow">AEGON STORE / OPERAÇÃO</span><h1>{{ pageTitle }}</h1></div><div class="admin-topbar-actions"><span class="admin-live"><i></i> Dados deste navegador</span><RouterLink to="/" class="button button-outline">Ver loja <ArrowUpRight :size="16" /></RouterLink></div></header>
